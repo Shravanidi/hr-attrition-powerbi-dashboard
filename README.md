@@ -1,8 +1,12 @@
 # HR Attrition Analysis Dashboard (Power BI)
 
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?logo=powerbi&logoColor=black) ![DAX](https://img.shields.io/badge/DAX-1F3A5F) ![Power Query](https://img.shields.io/badge/Power%20Query-555) ![Data](https://img.shields.io/badge/IBM%20HR%20data-1%2C470%20employees-informational)
+
 An interactive Power BI dashboard that explains why employees leave, built on the IBM HR Analytics dataset (1,470 employees, 35 attributes). Covers data preparation in Power Query, DAX measures, and a 2-page report with findings for HR.
 
 ![Dashboard overview](images/dashboard_preview.png)
+
+**Contents:** [Business question](#business-question) · [Key findings](#key-findings) · [Recommendations for HR](#recommendations-for-hr) · [Dashboard pages](#dashboard-pages) · [DAX measures](#dax-measures) · [Data preparation (Power Query)](#data-preparation-power-query) · [Dataset](#dataset) · [Repository structure](#repository-structure) · [Skills shown](#skills-shown) · [Author](#author)
 
 ## Business question
 
