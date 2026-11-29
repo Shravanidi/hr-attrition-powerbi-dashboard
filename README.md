@@ -6,7 +6,7 @@ An interactive Power BI dashboard that explains why employees leave, built on th
 
 ![Dashboard overview](images/dashboard_preview.png)
 
-**Contents:** [Business question](#business-question) · [Key findings](#key-findings) · [Recommendations for HR](#recommendations-for-hr) · [Dashboard pages](#dashboard-pages) · [DAX measures](#dax-measures) · [Data preparation (Power Query)](#data-preparation-power-query) · [Dataset](#dataset) · [Repository structure](#repository-structure) · [Skills shown](#skills-shown) · [Author](#author)
+**Contents:** [Business question](#business-question) · [Key findings](#key-findings) · [Recommendations for HR](#recommendations-for-hr) · [Analysis notebook](#analysis-notebook) · [Dashboard pages](#dashboard-pages) · [DAX measures](#dax-measures) · [Data preparation (Power Query)](#data-preparation-power-query) · [Dataset](#dataset) · [Repository structure](#repository-structure) · [Skills shown](#skills-shown) · [Author](#author)
 
 ## Business question
 
@@ -31,6 +31,10 @@ The company loses **16.1%** of its staff (237 of 1,470). HR wants to know **who 
 3. **Review entry-level pay** for roles below 3K, especially Sales Representatives and Lab Technicians.
 4. **Extend stock options** (level 1) to high performers at junior levels.
 5. **Watch frequent travellers** (25% attrition) and people rating work-life balance "Bad" (31%).
+
+## Analysis notebook
+
+[`notebooks/hr_attrition_eda.ipynb`](notebooks/hr_attrition_eda.ipynb) holds the analysis behind the dashboard, and every chart renders on GitHub: attrition by 7 factors, a job level × overtime heat map, the income gap (boxplot), and the correlation of each numeric factor with leaving.
 
 ## Dashboard pages
 
@@ -85,6 +89,7 @@ hr-attrition-powerbi-dashboard/
 │   ├── POWER_BI_BUILD_GUIDE.md   # page-by-page build steps
 │   └── INTERVIEW_QA.md
 ├── images/
+├── notebooks/hr_attrition_eda.ipynb
 ├── scripts/prepare_data.py
 └── README.md
 ```
