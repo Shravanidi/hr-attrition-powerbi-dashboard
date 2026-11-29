@@ -1,0 +1,62 @@
+// DAX measures for the HR Attrition dashboard
+// In Power BI: Home -> Enter data -> name the table "_Measures" (one empty column is fine),
+// then select it and use New measure for each block below.
+// Table name used: employees
+
+Total Employees = COUNTROWS ( employees )
+
+Attrition Count = SUM ( employees[AttritionFlag] )
+// Same result without the helper column:
+// Attrition Count = CALCULATE ( COUNTROWS ( employees ), employees[Attrition] = "Yes" )
+
+Active Employees = [Total Employees] - [Attrition Count]
+
+Attrition Rate = DIVIDE ( [Attrition Count], [Total Employees], 0 )
+
+Avg Monthly Income = AVERAGE ( employees[MonthlyIncome] )
+
+Avg Tenure (yrs) = AVERAGE ( employees[YearsAtCompany] )
+
+Avg Age = AVERAGE ( employees[Age] )
+
+// Company-wide rate: ignores every filter and slicer.
+// Used for the "average" reference line and for comparisons
+Company Attrition Rate =
+CALCULATE ( [Attrition Rate], REMOVEFILTERS ( employees ) )
+
+// How much higher or lower than the company average (in percentage points)
+Attrition vs Company (pp) = [Attrition Rate] - [Company Attrition Rate]
+
+// Colour rule for bars: red when 1.3x the company average or more
+Attrition Bar Colour =
+IF ( [Attrition Rate] >= 1.3 * [Company Attrition Rate], "#C0392B", "#B8C4D0" )
+
+// Overtime comparison
+Attrition Rate (Overtime) =
+CALCULATE ( [Attrition Rate], employees[OverTime] = "Yes" )
+
+Attrition Rate (No Overtime) =
+CALCULATE ( [Attrition Rate], employees[OverTime] = "No" )
+
+Overtime Risk Multiple =
+DIVIDE ( [Attrition Rate (Overtime)], [Attrition Rate (No Overtime)] )
+
+// Income gap between leavers and stayers
+Avg Income (Left) =
+CALCULATE ( [Avg Monthly Income], employees[Attrition] = "Yes" )
+
+Avg Income (Stayed) =
+CALCULATE ( [Avg Monthly Income], employees[Attrition] = "No" )
+
+Income Gap % = DIVIDE ( [Avg Income (Stayed)] - [Avg Income (Left)], [Avg Income (Stayed)] )
+
+// Early leavers: left within their first 2 years
+Early Leavers =
+CALCULATE ( [Attrition Count], employees[YearsAtCompany] <= 2 )
+
+Early Leaver Share = DIVIDE ( [Early Leavers], [Attrition Count] )
+
+// Dynamic title text for a card
+Headline =
+"Attrition is " & FORMAT ( [Attrition Rate], "0.0%" ) & " (" & [Attrition Count] & " of "
+    & [Total Employees] & " employees)"

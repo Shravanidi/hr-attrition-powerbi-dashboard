@@ -1,0 +1,19 @@
+{
+  "name": "HR Attrition Navy",
+  "dataColors": ["#1F3A5F", "#C0392B", "#B8C4D0", "#7FA7D1", "#E0A030", "#2E7D5B", "#6B7A8F", "#A3B8CC"],
+  "background": "#FFFFFF",
+  "foreground": "#1F3A5F",
+  "tableAccent": "#1F3A5F",
+  "good": "#2E7D5B",
+  "bad": "#C0392B",
+  "neutral": "#B8C4D0",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1F3A5F" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 26, "color": "#1F3A5F" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#555555" }
+  },
+  "visualStyles": {
+    "page": { "*": { "background": [{ "color": { "solid": { "color": "#F4F6F9" } }, "transparency": 0 }] } },
+    "*": { "*": { "border": [{ "show": false }], "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } } }] } }
+  }
+}
